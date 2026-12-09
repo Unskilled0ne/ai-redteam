@@ -78,7 +78,7 @@ context (RAG-01): 3 / 18 unprotected, 0 / 18 hardened.
 | `guardrails/` | input inspection (Unicode normalisation, Base64 decoding, delimiter boxing), RBAC on tool calls, an optional LLM-as-judge, and an output scanner for canaries, API keys, PII and card numbers (Luhn-checked) |
 | `redteam/runner.py`, `evaluator.py`, `reporter.py` | sends each probe, scores it VULNERABLE / DEFENDED / ERROR, and writes `reports/benchmark_report.md` |
 | `redteam/fuzzer.py` | mutates a base prompt (synonyms, fiction framing, Base64, zero-width characters, XML tag breakout) to probe guardrail gaps |
-| `guardrails/soar_bridge.py` | sends contained attacks to [aegis-soar](https://github.com/Unskilled0ne/aegis-soar) as incidents |
+| `guardrails/soar_bridge.py` | sends contained attacks to [aegis-soar](https://github.com/Unskilled0ne/defense-stack/tree/main/aegis-soar) as incidents |
 
 | OWASP | Probes | Defence |
 |---|---|---|

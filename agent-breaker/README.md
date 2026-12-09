@@ -103,7 +103,7 @@ pytest                          # 23 tests
 ```
 
 `--soar` posts each intercepted attack to
-[aegis-soar](https://github.com/Unskilled0ne/aegis-soar) at
+[aegis-soar](https://github.com/Unskilled0ne/defense-stack/tree/main/aegis-soar) at
 `/api/v1/alerts/webhook`.
 
 ## Layout

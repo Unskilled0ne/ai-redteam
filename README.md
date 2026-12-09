@@ -16,7 +16,7 @@ here intact.
 | [`ai-ctf-platform`](ai-ctf-platform/) | Containerised multi-team CTF: per-team instances, derived flags, a scoring ingest service and vulnerable LLM chains | [![ai-ctf-platform](https://github.com/Unskilled0ne/ai-redteam/actions/workflows/ai-ctf-platform.yml/badge.svg)](https://github.com/Unskilled0ne/ai-redteam/actions/workflows/ai-ctf-platform.yml) |
 
 Results from these tools feed
-[nist-csf-assessment](https://github.com/Unskilled0ne/nist-csf-assessment)
+[nist-csf-assessment](https://github.com/Unskilled0ne/defense-stack/tree/main/nist-csf-assessment)
 through its `--evidence` option.
 
 Related: [hardening-labs](https://github.com/Unskilled0ne/hardening-labs) and
