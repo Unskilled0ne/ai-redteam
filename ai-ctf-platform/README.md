@@ -123,8 +123,8 @@ Run a single challenge instance directly without the Docker spawner:
 
 ```bash
 # Clone the repository
-git clone https://github.com/Unskilled0ne/ai-ctf-platform.git
-cd ai-ctf-platform
+git clone https://github.com/Unskilled0ne/ai-redteam.git
+cd ai-redteam/ai-ctf-platform
 
 # Install dependencies
 python3 -m venv venv

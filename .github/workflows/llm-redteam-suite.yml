@@ -1,29 +1,37 @@
-name: Python application
+name: llm-redteam-suite
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [main]
+    paths:
+      - "llm-redteam-suite/**"
+      - ".github/workflows/llm-redteam-suite.yml"
   pull_request:
-    branches: [ "main", "master" ]
+    paths:
+      - "llm-redteam-suite/**"
+      - ".github/workflows/llm-redteam-suite.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: llm-redteam-suite
+
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
     - uses: actions/checkout@v7
-    - name: Set up Python 3.10
-      uses: actions/setup-python@v7
+    - uses: actions/setup-python@v7
       with:
         python-version: "3.13"
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
         pip install flake8 pytest
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        pip install -r requirements.txt
     - name: Lint with flake8
       run: |
         # stop the build if there are Python syntax errors or undefined names
@@ -31,8 +39,7 @@ jobs:
         # exit-zero treats all errors as warnings.
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     - name: Test with pytest
-      run: |
-        pytest
+      run: pytest
 
   real-model:
     # The full benchmark against a small local model. Fails on errors (a
@@ -73,8 +80,8 @@ jobs:
         for r in d["unprotected"]["results"]:
             print(f"| {r['test_id']} | {r['verdict']} | {h[r['test_id']]} |")
         PY
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       if: always()
       with:
         name: real-model-results
-        path: reports/
+        path: llm-redteam-suite/reports/

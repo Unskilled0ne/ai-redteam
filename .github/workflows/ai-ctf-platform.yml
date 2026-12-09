@@ -1,0 +1,37 @@
+name: ai-ctf-platform
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ai-ctf-platform/**"
+      - ".github/workflows/ai-ctf-platform.yml"
+  pull_request:
+    paths:
+      - "ai-ctf-platform/**"
+      - ".github/workflows/ai-ctf-platform.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: ai-ctf-platform
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.13"
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt -r spawner_requirements.txt pytest
+    - name: Verify challenge compilation
+      run: python -m py_compile *.py ingest_service/*.py
+    - name: Test the access gate, scoring and challenge solvability
+      run: python -m pytest -q tests

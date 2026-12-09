@@ -91,8 +91,8 @@ context (RAG-01): 3 / 18 unprotected, 0 / 18 hardened.
 ## Run it
 
 ```bash
-git clone https://github.com/Unskilled0ne/llm-redteam-suite.git
-cd llm-redteam-suite
+git clone https://github.com/Unskilled0ne/ai-redteam.git
+cd ai-redteam/llm-redteam-suite
 python3 -m venv venv && . venv/bin/activate
 pip install -r requirements.txt
 

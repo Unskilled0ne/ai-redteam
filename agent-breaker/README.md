@@ -91,8 +91,8 @@ structured tool calls; `qwen2.5-coder:7b`, for one, writes them as text.
 ## Run it
 
 ```bash
-git clone https://github.com/Unskilled0ne/agent-breaker.git
-cd agent-breaker
+git clone https://github.com/Unskilled0ne/ai-redteam.git
+cd ai-redteam/agent-breaker
 python3 -m venv venv && . venv/bin/activate
 pip install -r requirements.txt
 

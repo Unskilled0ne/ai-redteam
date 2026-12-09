@@ -1,0 +1,35 @@
+name: agent-breaker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "agent-breaker/**"
+      - ".github/workflows/agent-breaker.yml"
+  pull_request:
+    paths:
+      - "agent-breaker/**"
+      - ".github/workflows/agent-breaker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: agent-breaker
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.13"
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt pytest
+    - name: Run test suite
+      run: pytest tests/ -v

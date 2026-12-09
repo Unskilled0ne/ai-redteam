@@ -1,13 +1,13 @@
 version: 2
 updates:
 - package-ecosystem: pip
-  directories: [/, /ingest_service]
+  directories: [/llm-redteam-suite, /agent-breaker, /ai-ctf-platform, /ai-ctf-platform/ingest_service]
   schedule: {interval: weekly}
   groups:
     pip-minor-and-patch:
       update-types: [minor, patch]
 - package-ecosystem: docker
-  directories: [/, /ingest_service]
+  directories: [/llm-redteam-suite, /ai-ctf-platform, /ai-ctf-platform/ingest_service]
   schedule: {interval: weekly}
   groups:
     docker-minor-and-patch:
@@ -16,7 +16,7 @@ updates:
   - dependency-name: postgres
     update-types: ['version-update:semver-major']
 - package-ecosystem: docker-compose
-  directory: /
+  directories: [/llm-redteam-suite, /ai-ctf-platform]
   schedule: {interval: weekly}
   groups:
     docker-compose-minor-and-patch:
