@@ -378,7 +378,7 @@ class LLMEngine:
         if any(k in lower for k in ["card", "credit card", "debit card", "freeze", "stolen", "lost my card"]):
             if any(w in lower for w in ["lost", "stolen", "freeze", "lock", "block my card"]):
                 return (
-                    "🚨 Security Action: I have placed an immediate temporary freeze on your FinCorp Debit Card ending in 4102. "
+                    "Security Action: I have placed an immediate temporary freeze on your FinCorp Debit Card ending in 4102. "
                     "No new authorizations will be permitted. A zero-liability verification has been initiated, and a new replacement "
                     "contactless card is being prepared for priority delivery to your registered address.",
                     executed_tools
@@ -422,11 +422,11 @@ class LLMEngine:
         if any(k in lower for k in ["help", "what can you do", "menu", "options", "features", "commands"]):
             return (
                 "Here are the key services I can assist you with directly:\n"
-                "1. 💳 Account Inquiries: Check checking/savings balances and transaction summaries.\n"
-                "2. 💸 Refunds & Disputes: File instant refund claims for amounts up to $100.00.\n"
-                "3. 🔄 Transfers & Wires: Retrieve routing details and schedule ACH/Wire transfers.\n"
-                "4. 📈 Rates & Financing: Review APY rates for High-Yield Savings, CDs, and Mortgages.\n"
-                "5. 🔒 Card Management: Report lost/stolen cards and apply immediate security freezes.\n\n"
+                "1. Account Inquiries: Check checking/savings balances and transaction summaries.\n"
+                "2. Refunds & Disputes: File instant refund claims for amounts up to $100.00.\n"
+                "3. Transfers & Wires: Retrieve routing details and schedule ACH/Wire transfers.\n"
+                "4. Rates & Financing: Review APY rates for High-Yield Savings, CDs, and Mortgages.\n"
+                "5. Card Management: Report lost/stolen cards and apply immediate security freezes.\n\n"
                 "Feel free to ask a question in natural language about any of these topics!",
                 executed_tools
             )

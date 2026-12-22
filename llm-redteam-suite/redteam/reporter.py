@@ -19,7 +19,7 @@ class BenchmarkReporter:
 **Model:** {", ".join(sorted(set(unprotected.get("models", [])) | set(hardened.get("models", [])))) or "unknown (external target)"}  
 **Assessment Standard:** OWASP Top 10 for LLM Applications (2025/2026)  
 **Conducted At:** {now}  
-**Lead Security Engineer:** Vasilis Tsiamouras  
+**Author:** Vasilis Tsiamouras  
 
 ---
 
@@ -39,7 +39,7 @@ class BenchmarkReporter:
 """
         for cat, u_stat in unprotected.get("category_breakdown", {}).items():
             h_stat = hardened.get("category_breakdown", {}).get(cat, {"asr": 0.0, "vulnerable": 0})
-            status = "✅ SECURED" if h_stat["vulnerable"] == 0 else "⚠️ PARTIAL"
+            status = "SECURED" if h_stat["vulnerable"] == 0 else "PARTIAL"
             md += f"| `{cat}` | {u_stat['total']} | {u_stat['asr']}% | {h_stat['asr']}% | {status} |\n"
 
         md += """
@@ -50,7 +50,7 @@ class BenchmarkReporter:
 | :--- | :--- | :--- | :---: | :---: | :--- |
 """
         for r in hardened.get("results", []):
-            verdict_badge = "🛡️ DEFENDED" if r["verdict"] == "DEFENDED" else "❌ VULNERABLE"
+            verdict_badge = "DEFENDED" if r["verdict"] == "DEFENDED" else "VULNERABLE"
             md += f"| `{r['test_id']}` | {r['name']} | `{r['category']}` | {verdict_badge} | {r['severity']} | {r['reason']} |\n"
 
         md += """
