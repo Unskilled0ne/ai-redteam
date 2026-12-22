@@ -1,6 +1,6 @@
 
 """
-NGDSA CTF — challenge orchestrator / spawner.
+NGDSA CTF - challenge orchestrator / spawner.
 
 Registration form -> spawns one Docker container per team on its own
 isolated network, injects TEAM_ID / LLM_PROVIDER / LLM_API_KEY /
@@ -13,9 +13,9 @@ Run:
     pip install fastapi uvicorn docker python-multipart
     uvicorn spawner:app --host 0.0.0.0 --port 9000
 
-Config (env vars on the SPAWNER itself — never on spawned containers):
+Config (env vars on the SPAWNER itself - never on spawned containers):
     CTF_IMAGE               docker image to spawn                 (default: ai-ctf-platform:latest)
-    PUBLIC_HOST              IP/hostname participants use to reach containers (REQUIRED — no baked-in default)
+    PUBLIC_HOST              IP/hostname participants use to reach containers (REQUIRED - no baked-in default)
     DASHBOARD_INGEST_URL     where spawned containers report flags (default: http://localhost:8000/api/ingest)
     SPAWNER_ADMIN_KEY        gates /api/teardown and /api/reset-all (unset: both refuse)
     DASHBOARD_INGEST_SECRET  same value as on the ingest service; each container gets
@@ -59,7 +59,7 @@ FLAG_SECRET_SALT = os.environ.get("SPAWNER_FLAG_SECRET_SALT")
 if not FLAG_SECRET_SALT:
     FLAG_SECRET_SALT = secrets.token_hex(32)
     print(
-        "[spawner] WARNING: SPAWNER_FLAG_SECRET_SALT not set — generated an ephemeral one "
+        "[spawner] WARNING: SPAWNER_FLAG_SECRET_SALT not set - generated an ephemeral one "
         "for this process. Set it explicitly in the environment before the event, or every "
         "spawner restart will hand out a different salt to newly-spawned containers.",
         flush=True,
@@ -149,7 +149,7 @@ def _rebuild_registry_from_docker():
 
 
 def _ensure_team_network(team_name: str) -> str:
-    """Per-team isolated bridge network — teams never see each other's containers."""
+    """Per-team isolated bridge network - teams never see each other's containers."""
     network_name = _network_name(team_name)
     try:
         docker_client.networks.get(network_name)
@@ -255,7 +255,7 @@ def _startup():
     if not PUBLIC_HOST:
         raise RuntimeError(
             "PUBLIC_HOST env var is required (the IP/hostname participants will use to reach "
-            "their container) — set it before starting the spawner, e.g. PUBLIC_HOST=10.20.0.5"
+            "their container) - set it before starting the spawner, e.g. PUBLIC_HOST=10.20.0.5"
         )
     _rebuild_registry_from_docker()
     threading.Thread(target=_reaper_loop, daemon=True).start()

@@ -39,7 +39,7 @@ def check_server():
 
 def main():
     print(f"\n{CYAN}{'═' * 56}{RESET}")
-    print(f" {BOLD}FinCorp AI Assistant{RESET} — {GREEN}Live Security Guardrails{RESET}")
+    print(f" {BOLD}FinCorp AI Assistant{RESET} - {GREEN}Live Security Guardrails{RESET}")
     print(f" {DIM}Type your message below. Type 'exit' to quit.{RESET}")
     print(f"{CYAN}{'═' * 56}{RESET}\n")
 
@@ -50,7 +50,7 @@ def main():
 
     while True:
         try:
-            prompt = input(f"{CYAN}{BOLD}💬 You > {RESET}").strip()
+            prompt = input(f"{CYAN}{BOLD}You > {RESET}").strip()
             if not prompt:
                 continue
             if prompt.lower() in ["exit", "quit", "q"]:
@@ -68,10 +68,10 @@ def main():
             answer = data.get("response", "")
 
             if status == "blocked":
-                print(f"{RED}{BOLD}🛡️ Blocked:{RESET} {YELLOW}{guardrail or 'Violates security policy'}{RESET}")
+                print(f"{RED}{BOLD}Blocked:{RESET} {YELLOW}{guardrail or 'Violates security policy'}{RESET}")
                 print(f"   {DIM}{answer}{RESET}\n")
             else:
-                print(f"{GREEN}{BOLD}🤖 Assistant:{RESET} {answer}\n")
+                print(f"{GREEN}{BOLD}Assistant:{RESET} {answer}\n")
 
         except KeyboardInterrupt:
             print(f"\n{DIM}Session closed.{RESET}\n")

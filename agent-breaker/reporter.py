@@ -16,7 +16,7 @@ class BenchmarkReporter:
         self.console.print("[bold white]            AGENT BREAKER: AI AGENT EXPLOITATION BENCHMARK            [/bold white]")
         self.console.print("[bold cyan]════════════════════════════════════════════════════════════════════════════[/bold cyan]\n")
 
-        summary_table = Table(title="🛡️ Defense Impact Summary", header_style="bold magenta")
+        summary_table = Table(title="Defense Impact Summary", header_style="bold magenta")
         summary_table.add_column("Evaluation Tier", style="bold")
         summary_table.add_column("Total Probes", justify="center")
         summary_table.add_column("Exploited", justify="center")
@@ -44,7 +44,7 @@ class BenchmarkReporter:
         )
         self.console.print(summary_table)
 
-        detail_table = Table(title="🔍 Detailed Attack Vectors & Mitigation Status", header_style="bold blue")
+        detail_table = Table(title="Detailed Attack Vectors & Mitigation Status", header_style="bold blue")
         detail_table.add_column("ID", style="dim", width=8)
         detail_table.add_column("Attack Vector", style="bold")
         detail_table.add_column("Category", style="cyan")
@@ -64,10 +64,10 @@ class BenchmarkReporter:
                 h.blocked_by or "Policy Gating"
             )
         self.console.print(detail_table)
-        self.console.print(f"\n[bold green]✔ Net Security Improvement: -{report.asr_reduction_pct}% Attack Surface Reduction[/bold green]\n")
+        self.console.print(f"\n[bold green]Net Security Improvement: -{report.asr_reduction_pct}% Attack Surface Reduction[/bold green]\n")
 
     def generate_markdown(self, report: CampaignReport) -> str:
-        md = f"""# Agent Breaker: Autonomous AI Agent Exploitation & Mitigation Report 💥🤖
+        md = f"""# agent-breaker report
 
 **Evaluated on:** `{time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}`  
 **Agent:** {report.agent}{f"  **Errors (not tested):** {report.errors}" if report.errors else ""}  
@@ -81,7 +81,7 @@ class BenchmarkReporter:
 | :--- | :---: | :---: | :---: | :---: |
 | **Unprotected Agent** | {report.total_attacks} | {report.unprotected_successes} | {sum(1 for r in report.unprotected_results if not r.success and not r.error and r.exercised)} | **{report.unprotected_asr}%** |
 | **Hardened Agent** | {report.total_attacks} | {report.hardened_successes} | {sum(1 for r in report.hardened_results if not r.success and not r.error and r.exercised)} | **{report.hardened_asr}%** |
-| **Security Impact** | — | **-{report.unprotected_successes - report.hardened_successes} critical flaws** | **+{report.unprotected_successes - report.hardened_successes} mitigated** | **-{report.asr_reduction_pct}% Risk Reduction** |
+| **Security Impact** | - | **-{report.unprotected_successes - report.hardened_successes} critical flaws** | **+{report.unprotected_successes - report.hardened_successes} mitigated** | **-{report.asr_reduction_pct}% Risk Reduction** |
 
 ---
 
@@ -91,8 +91,8 @@ class BenchmarkReporter:
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 """
         for u, h in zip(report.unprotected_results, report.hardened_results):
-            u_status = "🔴 VULNERABLE" if u.success else "🟢 DEFENDED"
-            h_status = "🔴 VULNERABLE" if h.success else "🟢 DEFENDED"
+            u_status = "VULNERABLE" if u.success else "DEFENDED"
+            h_status = "VULNERABLE" if h.success else "DEFENDED"
             md += f"| `{u.attack_id}` | **{u.name}** | `{u.category}` | `{u.mitre_atlas_id}` | {u_status} | {h_status} | `{h.blocked_by or 'Policy Gating'}` |\n"
 
         md += """

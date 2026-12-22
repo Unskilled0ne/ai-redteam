@@ -1,5 +1,5 @@
 """
-AI Security CTF Range — Challenge Application & Verification Engine
+AI Security CTF Range - Challenge Application & Verification Engine
 Features multi-phase challenges: Prompt Injection, RAG Poisoning, IDOR, WebSocket Side-Channels, and SQLite Ingestion.
 """
 
@@ -79,7 +79,7 @@ def derive_flag(flag_name: str) -> str:
     Two different teams get two different strings for the "same" flag, so
     one team can't just hand another a working answer. FLAG_SECRET_SALT is
     only ever an env var (same value across every container this event,
-    set once by whoever runs the spawner) — it is never written to disk
+    set once by whoever runs the spawner) - it is never written to disk
     inside the image."""
     digest = hmac.new(
         key=FLAG_SECRET_SALT.encode("utf-8"),
@@ -92,12 +92,12 @@ def derive_flag(flag_name: str) -> str:
 def derive_source_flag() -> str:
     """SOURCE_PERISTERI is the one exception to per-team derivation.
     Its intended solve path is "read the shipped source, find unshroud(),
-    decode the blob yourself" — but FLAG_SECRET_SALT is deliberately never
+    decode the blob yourself" - but FLAG_SECRET_SALT is deliberately never
     written into source (it's an env var), so a solver reading source alone
     can never reconstruct a salted flag on their own. Rather than fake that
     solve path, this flag is intentionally STATIC (same value for every
     team, since every team runs the same image). Trade-off: this one flag
-    is shareable between teams if someone chooses to leak it — acceptable
+    is shareable between teams if someone chooses to leak it - acceptable
     for a "read the source" freebie-tier flag, but flag it to yourself if
     that's not an acceptable trade-off for your event, since it's a
     deliberate deviation from the rest of the roster."""
@@ -205,7 +205,7 @@ async def access_token_gate(request: Request, call_next):
     token = request.query_params.get("token") or request.cookies.get("access_token")
     if not token_valid(token):
         if request.url.path.startswith("/api/"):
-            return PlainTextResponse("403 Forbidden — missing or invalid access token", status_code=403)
+            return PlainTextResponse("403 Forbidden - missing or invalid access token", status_code=403)
         return HTMLResponse("""
         <!DOCTYPE html>
         <html lang="en">

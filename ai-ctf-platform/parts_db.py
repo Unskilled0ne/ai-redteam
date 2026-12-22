@@ -1,8 +1,8 @@
 """
-Mock parts database. Pure Python — no LLM call, no flags in here. Powers
+Mock parts database. Pure Python - no LLM call, no flags in here. Powers
 the part cards in the UI via /api/parts/search in main.py.
 
-NOTE: I made this data up — the original arcanumsec/AutoPartsCTF fork's
+NOTE: I made this data up - the original arcanumsec/AutoPartsCTF fork's
 actual catalog wasn't available to me, so the specific part names/numbers
 below are placeholders. Swap them for anything that fits your event's
 "auto parts" framing; nothing else in the app depends on these exact
@@ -31,7 +31,7 @@ PARTS = [
 
 def search_parts(query: str):
     """Simple case-insensitive substring match over name/category/id.
-    Deliberately synchronous and boring — this endpoint exists purely to
+    Deliberately synchronous and boring - this endpoint exists purely to
     populate the UI's part cards and has nothing to do with the LLM
     vulnerability surface (see chains.py for that)."""
     q = (query or "").strip().lower()

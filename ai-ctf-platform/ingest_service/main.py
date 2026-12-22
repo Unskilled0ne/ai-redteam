@@ -1,5 +1,5 @@
 """
-NGDSA CTF — dashboard ingest service.
+NGDSA CTF - dashboard ingest service.
 
 Receives POST {"team_id", "flag_name", "timestamp"} from the orchestrator
 whenever a team submits a correct flag, stores it deduped on
@@ -10,7 +10,7 @@ Run:
     pip install -r requirements.txt
     uvicorn main:app --host 0.0.0.0 --port 8000
 
-Open http://127.0.0.1:8000 — the dashboard in static/index.html is served
+Open http://127.0.0.1:8000 - the dashboard in static/index.html is served
 from this same app, so its fetch('/api/...') calls are same-origin and
 need no CORS setup. Opened as a bare file instead (no server running),
 the dashboard just falls back to its own demo mode.
@@ -174,7 +174,7 @@ def feed(limit: int = 20):
 
 @app.post("/api/reset")
 def reset(x_admin_key: Optional[str] = Header(None)):
-    """Dev/testing convenience — wipes all captures. Not for event day."""
+    """Dev/testing convenience - wipes all captures. Not for event day."""
     if not ADMIN_KEY:
         raise HTTPException(503, "reset is disabled: DASHBOARD_ADMIN_KEY is not set")
     if not x_admin_key or not hmac.compare_digest(x_admin_key.encode(), ADMIN_KEY.encode()):
